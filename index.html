@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RelayChain - Community Mutual Aid Cascader</title>
+    <!-- SEO Optimization -->
+    <meta name="description" content="RelayChain is a mutual aid platform linking community surpluses and needs into cascading chain reactions. Spark community resilience with visual network flows and social contagion simulations.">
+    <meta name="keywords" content="Mutual Aid, Chain Reaction, Community Resilience, Social Contagion, Resource Sharing, Public Service App">
+    
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Core Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- SVG Icon Definitions -->
+    <svg style="display: none;">
+        <symbol id="icon-bolt" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M11 21h-1a1 1 0 0 1-1-1v-7H5a1 1 0 0 1-.78-1.62l7-9a1 1 0 0 1 1.56 1.24L10.59 11H17a1 1 0 0 1 .78 1.62l-7 9A1 1 0 0 1 11 21Z"/>
+        </symbol>
+        <symbol id="icon-share" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 1 0-3-3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 1 0 0 6c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65a3 3 0 1 0 3-3Z"/>
+        </symbol>
+        <symbol id="icon-activity" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </symbol>
+        <symbol id="icon-heart" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </symbol>
+        <symbol id="icon-users" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 8 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+        </symbol>
+        <symbol id="icon-trending" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M23 6l-9.5 9.5-5-5L1 18m22-12h-6m6 0v6"/>
+        </symbol>
+        <symbol id="icon-plus" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14M5 12h14"/>
+        </symbol>
+        <symbol id="icon-info" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 16v-4m0-4h.01M22 12A10 10 0 1112 2a10 10 0 0110 10z"/>
+        </symbol>
+    </svg>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        <!-- Header / Dashboard Stat Bar -->
+        <header class="app-header">
+            <div class="brand-section">
+                <div class="logo-glow"></div>
+                <div class="brand-info">
+                    <h1>Relay<span>Chain</span></h1>
+                    <p class="tagline">Mutual Aid Resource Cascader & Social Ripple Engine</p>
+                </div>
+            </div>
+            
+            <div class="stats-row">
+                <div class="stat-card" id="stat-chains-completed">
+                    <span class="stat-num">124</span>
+                    <span class="stat-lbl">Chains Completed</span>
+                </div>
+                <div class="stat-card" id="stat-lives-impacted">
+                    <span class="stat-num">1,842</span>
+                    <span class="stat-lbl">Community Impacts</span>
+                </div>
+                <div class="stat-card" id="stat-contagion-index">
+                    <span class="stat-num">87.4%</span>
+                    <span class="stat-lbl">Resilience Rating</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="app-nav">
+            <button class="nav-tab active" data-tab="tab-board">
+                <svg class="nav-icon"><use href="#icon-share"></use></svg>
+                <span>Active Cascades</span>
+            </button>
+            <button class="nav-tab" data-tab="tab-spark">
+                <svg class="nav-icon"><use href="#icon-bolt"></use></svg>
+                <span>Spark Generator</span>
+            </button>
+            <button class="nav-tab" data-tab="tab-contagion">
+                <svg class="nav-icon"><use href="#icon-activity"></use></svg>
+                <span>Social Contagion Sim</span>
+            </button>
+        </nav>
+
+        <!-- Main Viewport Content -->
+        <main class="app-content">
+            
+            <!-- Tab 1: Active Cascades (Chain Board) -->
+            <section id="tab-board" class="tab-pane active">
+                <div class="section-header">
+                    <h2>Active Mutual Aid Cascades</h2>
+                    <p>Community projects needing coordination. A single spark unlocks the downstream chain reaction. Hover nodes to see connections, click "Claim" to fulfill tasks.</p>
+                </div>
+
+                <div class="board-filters">
+                    <button class="filter-btn active" data-filter="all">All Cascades</button>
+                    <button class="filter-btn" data-filter="food">Food Security</button>
+                    <button class="filter-btn" data-filter="emergency">Emergency Relief</button>
+                    <button class="filter-btn" data-filter="community">Digital & Education</button>
+                </div>
+
+                <!-- Grid of Active Cascade Flowcards -->
+                <div class="cascade-grid" id="cascade-grid-container">
+                    <!-- Dynamic Cascade Cards will be inserted here -->
+                </div>
+            </section>
+
+            <!-- Tab 2: Spark Generator (Chain Matcher) -->
+            <section id="tab-spark" class="tab-pane">
+                <div class="spark-layout">
+                    <!-- Form Column -->
+                    <div class="spark-form-container glass-panel">
+                        <div class="panel-header">
+                            <h3>Ignite a Chain Reaction</h3>
+                            <p>Enter a local resource surplus or critical need. RelayChain's matching engine maps how your action ripples to unlock multiple community needs.</p>
+                        </div>
+                        
+                        <form id="spark-form">
+                            <div class="form-group">
+                                <label>Are you offering a surplus or posting a need?</label>
+                                <div class="toggle-buttons">
+                                    <input type="radio" id="type-offer" name="sparkType" value="offer" checked>
+                                    <label for="type-offer" class="toggle-label">I want to OFFER a resource</label>
+                                    
+                                    <input type="radio" id="type-need" name="sparkType" value="need">
+                                    <label for="type-need" class="toggle-label">I NEED assistance</label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="spark-category">Category</label>
+                                <select id="spark-category" required>
+                                    <option value="food">Food Security & Surplus</option>
+                                    <option value="logistics">Logistics & Transportation</option>
+                                    <option value="equipment">Emergency & Technical Equipment</option>
+                                    <option value="education">Skills, Education & Tutoring</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="spark-title">Resource Name / Need Summary</label>
+                                <input type="text" id="spark-title" placeholder="e.g. 50 lbs fresh apples, cargo van, laptop, algebra tutoring" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="spark-details">Description & Location</label>
+                                <textarea id="spark-details" rows="3" placeholder="Provide context. E.g., Location, quantity, availability details..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-primary animate-glow">
+                                <svg class="btn-icon"><use href="#icon-plus"></use></svg>
+                                <span>Generate Chain Match</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Visual Flow Output Column -->
+                    <div class="spark-output-container glass-panel">
+                        <div class="panel-header">
+                            <h3>Cascading Match Flow</h3>
+                            <p id="match-status-text">Enter details and hit submit to view matching mutual-aid connections.</p>
+                        </div>
+                        
+                        <div class="match-flow-viz" id="match-flow-visualizer">
+                            <div class="flow-placeholder">
+                                <svg class="placeholder-icon"><use href="#icon-share"></use></svg>
+                                <p>Flowchart will appear here demonstrating how your resource sparks a chain reaction of relief.</p>
+                            </div>
+                        </div>
+
+                        <!-- Impact Summary Card -->
+                        <div class="impact-card" id="match-impact-summary" style="display: none;">
+                            <h4>Projected Cascade Impact</h4>
+                            <div class="impact-metrics">
+                                <div class="metric">
+                                    <span class="m-val" id="impact-steps">0</span>
+                                    <span class="m-lbl">Chain Length</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="m-val" id="impact-people">0</span>
+                                    <span class="m-lbl">People Helped</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="m-val" id="impact-resilience">+0.0%</span>
+                                    <span class="m-lbl">Resilience Ripple</span>
+                                </div>
+                            </div>
+                            <button id="btn-submit-spark-db" class="btn-secondary">Publish Active Chain to Board</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 3: Contagion Sandbox -->
+            <section id="tab-contagion" class="tab-pane">
+                <div class="contagion-layout">
+                    <!-- Simulator Control Side -->
+                    <div class="sim-controls-panel glass-panel">
+                        <div class="panel-header">
+                            <h3>Social Contagion Sandbox</h3>
+                            <p>Positive actions are contagious. This physics simulation models how a single community behavior (like starting a neighborhood tool library, installing solar, or volunteering) triggers a chain reaction of adoption.</p>
+                        </div>
+
+                        <div class="control-groups">
+                            <div class="control-card">
+                                <div class="lbl-row">
+                                    <label for="slider-inspiration">Inspiration Rate</label>
+                                    <span class="val-display" id="val-inspiration">35%</span>
+                                </div>
+                                <input type="range" id="slider-inspiration" min="5" max="95" value="35" class="custom-slider">
+                                <span class="desc">Probability of a node spreading adoption to neighbors voluntarily.</span>
+                            </div>
+
+                            <div class="control-card">
+                                <div class="lbl-row">
+                                    <label for="slider-pressure">Peer Pressure Threshold</label>
+                                    <span class="val-display" id="val-pressure">3 neighbors</span>
+                                </div>
+                                <input type="range" id="slider-pressure" min="1" max="6" value="3" class="custom-slider">
+                                <span class="desc">Required number of active neighboring households to force an automatic adoption.</span>
+                            </div>
+
+                            <div class="control-card">
+                                <div class="lbl-row">
+                                    <label for="slider-friction">Social Friction (Decay)</label>
+                                    <span class="val-display" id="val-friction">8%</span>
+                                </div>
+                                <input type="range" id="slider-friction" min="0" max="30" value="8" class="custom-slider">
+                                <span class="desc">Rate at which households drop the habit if their neighbors stop doing it.</span>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons-row">
+                            <button id="btn-sim-start" class="btn-primary">Start Cascade</button>
+                            <button id="btn-sim-reset" class="btn-secondary">Reset Grid</button>
+                        </div>
+
+                        <div class="sim-stats-card">
+                            <h4>Simulation Dashboard</h4>
+                            <div class="sim-metrics">
+                                <div class="s-metric">
+                                    <span class="sm-lbl">Total Households</span>
+                                    <span class="sm-val" id="sim-lbl-total">100</span>
+                                </div>
+                                <div class="s-metric">
+                                    <span class="sm-lbl">Active Resilient</span>
+                                    <span class="sm-val active-text" id="sim-lbl-active">0</span>
+                                </div>
+                                <div class="s-metric">
+                                    <span class="sm-lbl">Cascade State</span>
+                                    <span class="sm-val status-text" id="sim-lbl-state">Idle</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simulator Visual Side -->
+                    <div class="sim-display-panel glass-panel">
+                        <div class="canvas-header">
+                            <span class="badge">Grid Canvas Viewport</span>
+                            <h4>Neighborhood Contagion Map</h4>
+                            <p>Click any household node directly to plant an "altruistic seed" (spark) and trigger the cascade chain reaction manually!</p>
+                        </div>
+                        <div class="canvas-wrapper">
+                            <canvas id="contagion-canvas"></canvas>
+                        </div>
+                        <div class="graph-wrapper">
+                            <canvas id="contagion-chart-canvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer-bar">
+            <p>&copy; 2026 RelayChain. Hackathon project for theme: "Chain Reaction". Solving community coordination bottlenecks through cascading aid networks.</p>
+        </footer>
+    </div>
+
+    <!-- Notification Overlay Container -->
+    <div id="toast-container"></div>
+
+    <!-- Global App JavaScripts -->
+    <script src="app.js" type="module"></script>
+    <script src="js/chain-board.js" type="module"></script>
+    <script src="js/spark-generator.js" type="module"></script>
+    <script src="js/contagion-sandbox.js" type="module"></script>
+</body>
+</html>
