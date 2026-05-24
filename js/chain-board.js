@@ -119,9 +119,14 @@ function createFlowCard(cascade) {
                     <span class="lbl">Impact Metric</span>
                     <span class="val" style="color: var(--primary); text-shadow: 0 0 5px var(--primary-glow);">${cascade.impactNum}</span>
                 </div>
-                <div style="color: var(--primary); font-weight: 700; font-family: var(--font-family-header); font-size: 0.85rem; display: flex; align-items: center; gap: 0.25rem;">
-                    <svg style="width:16px; height:16px;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                    <span>REACTION COMPLETED</span>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <div style="color: var(--primary); font-weight: 700; font-family: var(--font-family-header); font-size: 0.85rem; display: flex; align-items: center; gap: 0.25rem;">
+                        <svg style="width:16px; height:16px;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span>REACTION COMPLETED</span>
+                    </div>
+                    <button class="btn-secondary delete-btn" data-cascade-id="${cascade.id}" style="padding: 0.4rem; border-color: rgba(239, 68, 68, 0.3); color: var(--danger);" title="Delete Cascade">
+                        <svg style="width:14px; height:14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                    </button>
                 </div>
             </div>
         `;
@@ -132,9 +137,14 @@ function createFlowCard(cascade) {
                     <span class="lbl">Next Critical Need</span>
                     <span class="val" style="font-family: var(--font-family-body); font-size: 0.95rem; color: var(--accent);">${pendingNode.role}</span>
                 </div>
-                <button class="btn-primary claim-btn" data-cascade-id="${cascade.id}" data-node-id="${pendingNode.id}">
-                    <span>Claim Link</span>
-                </button>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <button class="btn-secondary delete-btn" data-cascade-id="${cascade.id}" style="padding: 0.4rem; border-color: rgba(239, 68, 68, 0.2); color: var(--text-muted);" title="Delete Cascade">
+                        <svg style="width:14px; height:14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                    </button>
+                    <button class="btn-primary claim-btn" data-cascade-id="${cascade.id}" data-node-id="${pendingNode.id}">
+                        <span>Claim Link</span>
+                    </button>
+                </div>
             </div>
         `;
     } else {
@@ -144,6 +154,9 @@ function createFlowCard(cascade) {
                     <span class="lbl">Status</span>
                     <span class="val">Processing...</span>
                 </div>
+                <button class="btn-secondary delete-btn" data-cascade-id="${cascade.id}" style="padding: 0.4rem; border-color: rgba(239, 68, 68, 0.2); color: var(--text-muted);" title="Delete Cascade">
+                    <svg style="width:14px; height:14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                </button>
             </div>
         `;
     }
@@ -158,6 +171,15 @@ function createFlowCard(cascade) {
     if (claimBtn) {
         claimBtn.addEventListener('click', () => {
             handleClaimNode(cascade.id, pendingNode.id, card);
+        });
+    }
+
+    // Bind Delete Button Event
+    const deleteBtn = card.querySelector('.delete-btn');
+    if (deleteBtn) {
+        deleteBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            handleDeleteCascade(cascade.id, card);
         });
     }
 
@@ -412,5 +434,27 @@ function triggerCardCascadeFX(cascadeId, cardElement) {
         cardElement.style.transform = '';
         cardElement.style.boxShadow = '';
         cardElement.style.transition = '';
+    }, 300);
+}
+
+// Delete a cascade card and filter it out of localStorage
+function handleDeleteCascade(cascadeId, cardElement) {
+    if (!confirm("Are you sure you want to delete this cascade? This action cannot be undone.")) return;
+
+    sounds.playAlert();
+    
+    // Animate removal
+    cardElement.style.transition = "opacity 0.3s ease, transform 0.3s ease";
+    cardElement.style.opacity = "0";
+    cardElement.style.transform = "scale(0.9) translateY(10px)";
+
+    setTimeout(() => {
+        const cascades = getCascades();
+        const updated = cascades.filter(c => c.id !== cascadeId);
+        saveCascades(updated);
+        
+        // Re-render
+        renderGrid(document.querySelector('.filter-btn.active').getAttribute('data-filter'));
+        showToast("Cascade Deleted", "The mutual-aid project has been removed.", "info");
     }, 300);
 }
